@@ -1,3 +1,28 @@
+function initDropdowns() {
+  document.querySelectorAll('.nav-links li').forEach(li => {
+    const link = li.children[0];
+    const dropdown = li.querySelector(':scope > .dropdown');
+    if (dropdown && link && link.tagName === 'A' && window.innerWidth <= 991) {
+      link.addEventListener('click', function handler(e) {
+        if (link.getAttribute('href') === '#') {
+          e.preventDefault();
+          li.classList.toggle('open');
+        } else {
+          closeMobileNav(document.querySelector('.hamburger'), document.querySelector('.nav-links'), document.querySelector('.nav-overlay'));
+        }
+      });
+    }
+  });
+}
+
+function closeMobileNav(hamburger, navLinks, overlay) {
+  if (!hamburger || !navLinks) return;
+  hamburger.classList.remove('active');
+  navLinks.classList.remove('active');
+  if (overlay) overlay.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.querySelector('.navbar');
   const hamburger = document.querySelector('.hamburger');
@@ -13,13 +38,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (overlay) {
-      overlay.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-      });
+      overlay.addEventListener('click', () => closeMobileNav(hamburger, navLinks, overlay));
     }
+
+    navLinks.addEventListener('click', (e) => {
+      const link = e.target.closest('a');
+      if (!link) return;
+      if (link.closest('li')?.querySelector(':scope > .dropdown')) return;
+      closeMobileNav(hamburger, navLinks, overlay);
+    });
   }
 
   if (navbar) {
@@ -32,17 +59,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  const dropdownParents = document.querySelectorAll('.nav-links > li');
-  
-  dropdownParents.forEach(li => {
-    const link = li.querySelector('a');
-    const dropdown = li.querySelector('.dropdown');
-    
-    if (dropdown && window.innerWidth <= 991) {
-      link.addEventListener('click', (e) => {
-        e.preventDefault();
-        li.classList.toggle('open');
-      });
+  initDropdowns();
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 991) {
+      if (hamburger && navLinks) closeMobileNav(hamburger, navLinks, overlay);
     }
   });
 

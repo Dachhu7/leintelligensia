@@ -140,6 +140,9 @@ ul {
   transition: var(--transition);
   position: relative;
   overflow: hidden;
+  min-height: 48px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .btn-primary {
