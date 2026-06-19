@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Sitemap: https://leintelligensiaipr.com/sitemap.xml
+
+# Disallow backend paths
+Disallow: /wp-admin/
+Disallow: /wp-includes/
