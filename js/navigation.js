@@ -4,12 +4,9 @@ function initDropdowns() {
     const dropdown = li.querySelector(':scope > .dropdown');
     if (dropdown && link && link.tagName === 'A' && window.innerWidth <= 991) {
       link.addEventListener('click', function handler(e) {
-        if (link.getAttribute('href') === '#') {
-          e.preventDefault();
-          li.classList.toggle('open');
-        } else {
-          closeMobileNav(document.querySelector('.hamburger'), document.querySelector('.nav-links'), document.querySelector('.nav-overlay'));
-        }
+        e.preventDefault();
+        e.stopPropagation();
+        li.classList.toggle('open');
       });
     }
   });
